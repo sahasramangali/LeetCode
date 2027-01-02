@@ -1,0 +1,23 @@
+class Solution {
+    public String shiftingLetters(String s, int[][] shifts) {
+        int n = s.length();
+        int[] diff = new int[n + 1];
+
+        for (int[] sh : shifts) {
+            int val = sh[2] == 1 ? 1 : -1;
+            diff[sh[0]] += val;
+            diff[sh[1] + 1] -= val;
+        }
+
+        StringBuilder sb = new StringBuilder();
+        int sum = 0;
+
+        for (int i = 0; i < n; i++) {
+            sum += diff[i];
+            int ch = (s.charAt(i) - 'a' + sum % 26 + 26) % 26;
+            sb.append((char) (ch + 'a'));
+        }
+
+        return sb.toString();
+    }
+}
